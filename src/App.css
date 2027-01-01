@@ -1904,3 +1904,20 @@
 .contextual-variants .analyzer-alternative { padding: 1rem; background: rgba(35, 31, 53, .5); border-radius: .6rem; }
 .suggestion-preview-label { font-size: .85rem; color: #cbb7ff; }
 .guitar-view-container > .suggestion-preview-label { grid-column: 1 / -1; margin: 0 0 .5rem; }
+
+.triad-map {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text-primary);
+  text-align: center;
+}
+.triad-map .global-btn {
+  display: block;
+  width: 100%;
+  margin-top: .75rem;
+  line-height: 1.6;
+  padding: .5rem;
+}

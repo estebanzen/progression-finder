@@ -236,3 +236,21 @@ export const getGuitarPositions = (rootNote: string, suffix: string, isSeventh: 
   // Sort by base fret so open chords appear first
   return positions.sort((a, b) => a.baseFret - b.baseFret);
 };
+
+export function getTrebleTriads(notes: [string, string, string]) {
+  const pitches = notes.map(pitchClass);
+  if (pitches.includes(-1) || new Set(pitches).size !== 3) return [];
+  return pitches.map((_, inversion) => {
+    const tones = notes.map((_, i) => notes[(inversion + i) % 3]);
+    const frets = tones.map((tone, i) =>
+      (pitchClass(tone) - OPEN_STRINGS_MIDI[i + 3] % 12 + 12) % 12
+    );
+    // Keep shapes crossing the nut together in the next octave.
+    if (Math.max(...frets) - Math.min(...frets) > 6) {
+      frets.forEach((fret, i) => {
+        if (fret < 6) frets[i] += 12;
+      });
+    }
+    return { inversion, tones, frets };
+  }).sort((a,b) => a.frets[0] - b.frets[0]);
+}

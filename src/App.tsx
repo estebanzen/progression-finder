@@ -23,6 +23,7 @@ import type { ChordInfo } from "./utils/chordTypes";
 import { PwaControls } from "./components/PwaControls";
 import { CollapsiblePanel } from "./components/CollapsiblePanel";
 import { GuitarDiagram, ScaleFretboard } from "./components/GuitarDiagram";
+import { TriadMap } from "./components/TriadMap";
 import { AudioControlsModal } from "./components/AudioControlsModal";
 import { AppFooter } from "./components/AppFooter";
 import { AppHeader } from "./components/AppHeader";
@@ -312,6 +313,7 @@ function App() {
     "panel_piano_open",
     true,
   );
+  const [showTriads, setShowTriads] = useState(false);
   const [panelGuitarOpen, setPanelGuitarOpen] = usePersistentPanelState(
     "panel_guitar_open",
     true,
@@ -1247,7 +1249,10 @@ function App() {
                 isOpen={panelGuitarOpen}
                 onToggle={setPanelGuitarOpen}
               >
-                {(() => {
+                <button className="global-btn" onClick={() => setShowTriads(v => !v)}>
+                  {showTriads ? "Volver a acordes y escalas" : "Ver tríadas e inversiones"}
+                </button>
+                {showTriads ? <TriadMap chord={explorationChord} play={playGuitarVoicing} /> : (() => {
                   const suffix = explorationChord.suffix;
                   const positions = getGuitarPositions(
                     explorationChord.root,

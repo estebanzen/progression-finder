@@ -5,7 +5,15 @@ import { analyzeProgression } from '../src/utils/progressionAnalyzer';
 import { generateScaleNotes } from '../src/utils/scalePresets';
 import { pitchClass } from '../src/utils/noteSpelling';
 import { appendProgression, deriveProgression, editProgression } from '../src/utils/progressionState';
-import { getGuitarPositions, getGuitarVoicing } from '../src/utils/guitarChords';
+import { getGuitarPositions, getGuitarVoicing, getTrebleTriads } from '../src/utils/guitarChords';
+
+test('treble inversions follow the neck and stay together across fret 12', () => {
+  const dm = getTrebleTriads(['D', 'F', 'A']);
+  assert.deepEqual(dm.map(s => s.frets), [[2,3,1], [7,6,5], [10,10,10]]);
+  assert.deepEqual(dm.map(s => s.inversion), [2,0,1]);
+  const b = getTrebleTriads(['B', 'D#', 'F#']);
+  assert.deepEqual(b.find(s => s.inversion === 2)?.frets, [11,12,11]);
+});
 
 test('parser supports all requested qualities and accidentals', () => {
   for (const symbol of ['C', 'Cm', 'C7', 'Cmaj7', 'Cm7', 'Cm7b5', 'Cdim', 'Caug', 'F#m7', 'Bbmaj7', 'Cb', 'B#', 'E♭m']) assert.ok(parseChord(symbol), symbol);
